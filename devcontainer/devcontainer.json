@@ -1,0 +1,13 @@
+{
+  "name": "Tiny11 on Codespaces",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "windows",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [8006, 3389],
+  "portsAttributes": {
+    "8006": {
+      "label": "Tiny11 Web Viewer",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
