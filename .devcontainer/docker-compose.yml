@@ -2,21 +2,19 @@ services:
   windows:
     image: dockurr/windows
     container_name: windows
+    privileged: true
     environment:
       VERSION: "tiny11"
       RAM_SIZE: "4G"
       CPU_CORES: "2"
       DISK_SIZE: "32G"
-    devices:
-      - /dev/kvm
-      - /dev/net/tun
+      KVM: "N"
     cap_add:
       - NET_ADMIN
     ports:
       - 8006:8006
-      - 3389:3389/tcp
-      - 3389:3389/udp
+      - 3389:3389
     volumes:
-      - ./windows-storage:/storage
+      - ../windows-storage:/storage
     restart: unless-stopped
     stop_grace_period: 2m
