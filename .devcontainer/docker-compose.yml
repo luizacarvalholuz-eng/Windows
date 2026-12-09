@@ -1,12 +1,12 @@
 services:
   windows:
     image: dockurr/windows
-    container_name: tiny11
+    container_name: windows
     environment:
       VERSION: "tiny11"
       RAM_SIZE: "4G"
       CPU_CORES: "2"
-      DISK_SIZE: "25G"
+      DISK_SIZE: "32G"
     devices:
       - /dev/kvm
       - /dev/net/tun
@@ -17,6 +17,6 @@ services:
       - 3389:3389/tcp
       - 3389:3389/udp
     volumes:
-      - ./windows:/storage
-    restart: always
+      - ./windows-storage:/storage
+    restart: unless-stopped
     stop_grace_period: 2m
