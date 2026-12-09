@@ -1,12 +1,20 @@
 {
-  "name": "Tiny11 on Codespaces",
+  "name": "Windows Tiny11",
   "dockerComposeFile": "docker-compose.yml",
   "service": "windows",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "forwardPorts": [8006, 3389],
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "forwardPorts":,
   "portsAttributes": {
     "8006": {
-      "label": "Tiny11 Web Viewer",
+      "label": "Windows Web Viewer",
       "onAutoForward": "openBrowser"
     }
   }
